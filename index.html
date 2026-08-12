@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TruthMachine — Public Records & Asset Intelligence Dashboard</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <span class="logo-icon">⚖️</span>
+                <div class="logo-text">
+                    <h1>TRUTH<span class="highlight">MACHINE</span></h1>
+                    <span class="subtitle">Asset & Record Intelligence</span>
+                </div>
+            </div>
+            
+            <nav class="nav-links">
+                <button class="nav-btn active" data-tab="dashboard">
+                    <span class="btn-icon">📊</span> Dashboard
+                </button>
+                <button class="nav-btn" data-tab="entities">
+                    <span class="btn-icon">👥</span> Entity Directory
+                </button>
+                <button class="nav-btn" data-tab="salaries">
+                    <span class="btn-icon">💵</span> Public Salaries
+                </button>
+                <button class="nav-btn" data-tab="donations">
+                    <span class="btn-icon">🪙</span> Campaign Finance
+                </button>
+                <button class="nav-btn" data-tab="nonprofits">
+                    <span class="btn-icon">🏢</span> Non-Profit Orgs
+                </button>
+                <button class="nav-btn" data-tab="spending">
+                    <span class="btn-icon">📦</span> Federal Spending
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="open-ingest-btn" class="action-btn primary">
+                    <span>⚡</span> Ingest New Data
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-title">
+                    <h2>Record Intelligence</h2>
+                    <p class="description">Analyze, cross-reference, and search public taxpayer-funded government information.</p>
+                </div>
+                <div class="server-status">
+                    <span class="status-dot pulsing"></span>
+                    <span class="status-text">Pipeline Engine Active</span>
+                </div>
+            </header>
+
+            <!-- Search Panel -->
+            <section class="search-panel glass">
+                <form id="search-form" class="search-form">
+                    <div class="input-group search">
+                        <span class="input-icon">🔍</span>
+                        <input type="text" id="search-query" placeholder="Search government official, recipient name, vendor, contractor, or agency..." required>
+                    </div>
+                    
+                    <div class="filters-row">
+                        <div class="input-group">
+                            <label for="search-source">Source Dataset</label>
+                            <select id="search-source">
+                                <option value="all">All Available Datasets</option>
+                                <option value="opm">OPM Salaries</option>
+                                <option value="fec">Campaign Finance</option>
+                                <option value="nonprofit">IRS Form 990 Non-Profits</option>
+                                <option value="spending">Federal Spending Contracts</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="search-limit">Record Limit</label>
+                            <select id="search-limit">
+                                <option value="5">5 records</option>
+                                <option value="10" selected>10 records</option>
+                                <option value="25">25 records</option>
+                                <option value="50">50 records</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <span>Execute Research</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Quick Metrics / Stats -->
+            <section class="stats-grid">
+                <div class="stat-card glass">
+                    <div class="stat-icon">💵</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Federal Salaries Found</span>
+                        <h3 id="stat-salaries-count">0</h3>
+                    </div>
+                </div>
+                <div class="stat-card glass">
+                    <div class="stat-icon">🪙</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Political Donations Found</span>
+                        <h3 id="stat-donations-count">0</h3>
+                    </div>
+                </div>
+                <div class="stat-card glass">
+                    <div class="stat-icon">🏢</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Non-Profits Indexed</span>
+                        <h3 id="stat-nonprofits-count">0</h3>
+                    </div>
+                </div>
+                <div class="stat-card glass">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Federal Contracts Found</span>
+                        <h3 id="stat-spending-count">0</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Table & Data Panel -->
+            <section class="data-panel glass">
+                <div class="panel-header">
+                    <h3 id="table-title">Entity Directory</h3>
+                    <div class="panel-actions">
+                        <input type="text" id="table-filter" placeholder="Filter rows in view...">
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="data-table">
+                        <thead>
+                            <tr id="table-headers">
+                                <!-- Headers populated by js -->
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <tr>
+                                <td colspan="100%" class="placeholder-row">
+                                    <div class="placeholder-content">
+                                        <span class="placeholder-icon">🔍</span>
+                                        <p>Execute a research query above or review the pipeline datasets to load information.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Ingestion Modal -->
+    <div id="ingest-modal" class="modal-overlay hidden">
+        <div class="modal-card glass">
+            <div class="modal-header">
+                <h3>⚡ Ingest & Pipeline Data</h3>
+                <button id="close-modal-btn" class="close-btn">&times;</button>
+            </div>
+            
+            <form id="ingest-form" class="ingest-form">
+                <p class="modal-description">Execute real-time pipeline crawlers to scrape, parse, and structure government datasets into ClickHouse.</p>
+                
+                <div class="input-group">
+                    <label for="ingest-query">Crawler / Scraping Keyword</label>
+                    <input type="text" id="ingest-query" placeholder="e.g. Lockheed Martin, Department of Defense, Supreme Court..." required>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="ingest-source">Target Dataset</label>
+                        <select id="ingest-source">
+                            <option value="all">All Datasets (FEC, IRS, OPM, Spending)</option>
+                            <option value="opm">OPM Salary Indexes</option>
+                            <option value="fec">FEC Campaigns</option>
+                            <option value="nonprofit">IRS Form 990s</option>
+                            <option value="spending">Federal Spending Contracts</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="ingest-limit">Fetch Max Limit</label>
+                        <select id="ingest-limit">
+                            <option value="5">5 records</option>
+                            <option value="10" selected>10 records</option>
+                            <option value="25">25 records</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn primary">
+                    <span>Initialize Crawler & Run OCR</span>
+                </button>
+            </form>
+
+            <div class="modal-terminal-area hidden" id="terminal-area">
+                <div class="terminal-header">
+                    <span>Terminal output</span>
+                    <span class="terminal-indicator">RUNNING</span>
+                </div>
+                <pre class="terminal-body" id="terminal-body">Starting ingestion process...</pre>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

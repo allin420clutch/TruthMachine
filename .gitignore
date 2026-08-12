@@ -1,3 +1,7 @@
 venv/
 raw_pdfs/
 processed_pdfs/
+__pycache__/
+*.pyc
+fetchers/__pycache__/
+query_history.json

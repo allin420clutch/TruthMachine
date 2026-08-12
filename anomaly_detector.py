@@ -1,15 +1,29 @@
 #!/usr/bin/env python3
-import pandas as pd
-from clickhouse_driver import Client
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.ensemble import IsolationForest
+"""
+TruthMachine — Anomaly & Outlier Detector
+Analyses ingested document vectors and text patterns for statistical anomalies.
+"""
+try:
+    import pandas as pd
+    from clickhouse_driver import Client
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.ensemble import IsolationForest
+except ImportError as err:
+    pd = None
+    Client = None
 
 # --- CONFIGURATION ---
 DB_NAME = 'truth_machine'
 TABLE_NAME = 'court_filings'
 
 def run_analysis():
+    if not pd or not Client:
+        print("[!] Note: pandas, scikit-learn, or clickhouse_driver not installed in current environment.")
+        print("[!] Install dependencies using: pip install -r requirements.txt")
+        return
+
     print(f"[*] Connecting to database: {DB_NAME}...")
+
     try:
         client = Client('localhost', database=DB_NAME)
         

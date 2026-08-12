@@ -2,8 +2,12 @@
 import os
 import hashlib
 import subprocess
-import clickhouse_connect
 from datetime import datetime
+
+try:
+    import clickhouse_connect
+except ImportError:
+    clickhouse_connect = None
 
 CH_HOST = 'localhost'
 CH_DATABASE = 'truth_machine'
@@ -13,7 +17,14 @@ OUTPUT_DIR = './processed_pdfs'
 os.makedirs(INPUT_DIR, exist_ok=True)
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-client = clickhouse_connect.get_client(host=CH_HOST, database=CH_DATABASE)
+if clickhouse_connect:
+    try:
+        client = clickhouse_connect.get_client(host=CH_HOST, database=CH_DATABASE)
+    except Exception:
+        client = None
+else:
+    client = None
+
 
 def get_sha256(file_path):
     sha256_hash = hashlib.sha256()
@@ -66,11 +77,15 @@ def process_pdf(file_name):
             'text_vector': [0.0] * 384
         }
 
-        client.insert('court_filings', [list(data_row.values())], column_names=list(data_row.keys()))
-        print(f"[+] SUCCESS: {file_name} ingested with {len(raw_text)} characters.")
+        if client:
+            client.insert('court_filings', [list(data_row.values())], column_names=list(data_row.keys()))
+            print(f"[+] SUCCESS: {file_name} ingested into database with {len(raw_text)} characters.")
+        else:
+            print(f"[+] PROCESSED (Offline Mode): {file_name} OCR completed with {len(raw_text)} characters.")
         
     except Exception as e:
         print(f"[!] Error processing {file_name}: {e}")
+
 
 for file in os.listdir(INPUT_DIR):
     if file.lower().endswith(".pdf"):
